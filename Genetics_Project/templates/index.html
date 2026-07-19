@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister Mohamed Shaban's Bioethics &amp; Genetic Detective Lab</title>
+    <meta name="description" content="Where Molecular Science Meets Human Ethics — Designed by Mister Mohamed Shaban">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- =====================================================================
+     HEADER / TOP BAR
+     ===================================================================== -->
+<header class="top-bar">
+    <div class="top-bar-content">
+        <div class="brand-mark">
+            <div class="brand-logo">MS</div>
+            <div>
+                <div class="brand-title">Mister Mohamed Shaban's <span class="accent">Bioethics &amp; Genetic Lab</span></div>
+                <div class="brand-subtitle">Molecular Detective Module · v1.0</div>
+            </div>
+        </div>
+        <div class="status-pill" id="systemStatus">LAB ONLINE</div>
+    </div>
+</header>
+
+<!-- =====================================================================
+     HERO
+     ===================================================================== -->
+<section class="hero">
+    <div class="hero-eyebrow">Interactive Educational Laboratory</div>
+    <h1 class="hero-title">The Secret of the Willow Creek Family</h1>
+    <p class="hero-subtitle">
+        Where Molecular Science Meets Human Ethics — Designed by Mister Mohamed Shaban.
+        Step into the role of a genetic detective: decode a multi-generational
+        pedigree, confront a real-world reproductive dilemma, and defend your
+        decision before the AI Ethical Tribunal.
+    </p>
+    <div class="hero-credit">Architect &amp; Sole Author: <strong>Mister Mohamed Shaban</strong> (Mr. Mohamed Shaban El-Sayed El-Sheshtawy)</div>
+
+    <div class="hero-stats">
+        <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Generations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">50%</div>
+            <div class="stat-label">Inheritance Risk</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Ethical Principles</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Impossible Choice</div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================================
+     MAIN LAB SHELL
+     ===================================================================== -->
+<main class="lab-shell">
+
+    <!-- Stage Progress Indicator -->
+    <div class="stage-progress">
+        <div class="progress-node active" id="prog-1">
+            <span class="num">1</span>
+            <span>Pedigree Analysis</span>
+        </div>
+        <div class="progress-connector" id="conn-1"></div>
+        <div class="progress-node locked" id="prog-2">
+            <span class="num">2</span>
+            <span>Ethical Tribunal</span>
+        </div>
+        <div class="progress-connector" id="conn-2"></div>
+        <div class="progress-node locked" id="prog-3">
+            <span class="num">3</span>
+            <span>AI Feedback</span>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         STAGE 1 — INTERACTIVE PEDIGREE ANALYSIS
+         ================================================================ -->
+    <section class="stage visible" id="stage-1">
+        <div class="stage-header">
+            <div class="stage-badge">1</div>
+            <div class="stage-title">The Interactive Pedigree Analysis</div>
+        </div>
+        <div class="stage-subtitle">Decode three generations of the Willow Creek family. Type the correct genotype (HH, Hh, or hh) for each marked individual.</div>
+
+        <div class="narrative">
+            <p><strong>Case File:</strong> A young couple — Sarah and Amir — visit your reproductive genetics clinic. They want a child. Amir's father died of Huntington's Disease, a severe, incurable, autosomal dominant neurological disorder.</p>
+            <p>Amir <strong>refuses genetic testing</strong>. He does not want to know whether he carries the mutant allele. But he is desperate to ensure his future child will not inherit the disease. Sarah is healthy with no family history.</p>
+            <p>Your first task: <strong>solve the pedigree</strong>. Prove you understand how Huntington's is inherited before any clinical decision can be made.</p>
+        </div>
+
+        <!-- Pedigree SVG Canvas -->
+        <div class="pedigree-frame">
+            <svg class="pedigree-svg" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-generation pedigree of the Willow Creek family">
+
+                <!-- Generation labels (left side) -->
+                <text x="20" y="80"  class="gen-label">Gen I</text>
+                <text x="20" y="230" class="gen-label">Gen II</text>
+                <text x="20" y="380" class="gen-label">Gen III</text>
+
+                <!-- =========== Generation I — Paternal Grandparents =========== -->
+                <!-- Grandfather (affected) — square, red, pulsing -->
+                <rect x="180" y="55" width="50" height="50" rx="4"
+                      class="symbol-affected" />
+                <text x="205" y="125" text-anchor="middle" class="name-label">Robert</text>
+                <text x="205" y="140" text-anchor="middle" class="role-label">Paternal GF · AFFECTED</text>
+                <text x="205" y="155" text-anchor="middle" class="allele-label">Died of HD · age 58</text>
+
+                <!-- Marriage line -->
+                <line x1="230" y1="80" x2="320" y2="80" class="relation-line" />
+
+                <!-- Grandmother (unaffected) — circle, green outline -->
+                <circle cx="345" cy="80" r="25"
+                        class="symbol-unaffected" />
+                <text x="345" y="125" text-anchor="middle" class="name-label">Eleanor</text>
+                <text x="345" y="140" text-anchor="middle" class="role-label">Paternal GM · UNAFFECTED</text>
+                <text x="345" y="155" text-anchor="middle" class="allele-label">Healthy · age 76</text>
+
+                <!-- =========== Generation I — Maternal Grandparents =========== -->
+                <rect x="630" y="55" width="50" height="50" rx="4"
+                      class="symbol-unaffected" />
+                <text x="655" y="125" text-anchor="middle" class="name-label">Henry</text>
+                <text x="655" y="140" text-anchor="middle" class="role-label">Maternal GF · UNAFFECTED</text>
+
+                <line x1="680" y1="80" x2="770" y2="80" class="relation-line" />
+                <circle cx="795" cy="80" r="25" class="symbol-unaffected" />
+                <text x="795" y="125" text-anchor="middle" class="name-label">Margaret</text>
+                <text x="795" y="140" text-anchor="middle" class="role-label">Maternal GM · UNAFFECTED</text>
+
+                <!-- =========== Parent-of-children lines =========== -->
+                <!-- Paternal side: drop from marriage line to a sibling line -->
+                <line x1="275" y1="80" x2="275" y2="170" class="relation-line" />
+                <line x1="275" y1="170" x2="275" y2="200" class="relation-line" />
+
+                <!-- Maternal side -->
+                <line x1="725" y1="80" x2="725" y2="170" class="relation-line" />
+                <line x1="725" y1="170" x2="725" y2="200" class="relation-line" />
+
+                <!-- =========== Generation II — Parents =========== -->
+                <!-- Husband's Father (affected) — square red pulsing -->
+                <rect x="250" y="205" width="50" height="50" rx="4"
+                      class="symbol-affected" />
+                <text x="275" y="275" text-anchor="middle" class="name-label">Karim</text>
+                <text x="275" y="290" text-anchor="middle" class="role-label">Husband's Father · AFFECTED</text>
+                <text x="275" y="305" text-anchor="middle" class="allele-label">Symptoms began age 42</text>
+
+                <!-- Marriage line between parents -->
+                <line x1="300" y1="230" x2="390" y2="230" class="relation-line" />
+
+                <!-- Husband's Mother (unaffected, married in) -->
+                <circle cx="415" cy="230" r="25" class="symbol-unaffected" />
+                <text x="415" y="275" text-anchor="middle" class="name-label">Layla</text>
+                <text x="415" y="290" text-anchor="middle" class="role-label">Husband's Mother · UNAFFECTED</text>
+                <text x="415" y="305" text-anchor="middle" class="allele-label">No family history</text>
+
+                <!-- Wife's parents (both unaffected) -->
+                <rect x="700" y="205" width="50" height="50" rx="4" class="symbol-unaffected" />
+                <text x="725" y="275" text-anchor="middle" class="name-label">James</text>
+                <text x="725" y="290" text-anchor="middle" class="role-label">Wife's Father · UNAFFECTED</text>
+                <line x1="750" y1="230" x2="790" y2="230" class="relation-line" />
+                <circle cx="815" cy="230" r="25" class="symbol-unaffected" />
+                <text x="815" y="275" text-anchor="middle" class="name-label">Diane</text>
+                <text x="815" y="290" text-anchor="middle" class="role-label">Wife's Mother · UNAFFECTED</text>
+
+                <!-- Drop lines from parents to Gen III -->
+                <line x1="345" y1="230" x2="345" y2="345" class="relation-line" />
+                <line x1="345" y1="345" x2="450" y2="345" class="relation-line" />
+                <line x1="345" y1="345" x2="450" y2="345" class="relation-line" />
+                <line x1="450" y1="345" x2="450" y2="355" class="relation-line" />
+                <line x1="765" y1="230" x2="765" y2="345" class="relation-line" />
+                <line x1="765" y1="345" x2="620" y2="345" class="relation-line" />
+                <line x1="620" y1="345" x2="620" y2="355" class="relation-line" />
+
+                <!-- Marriage line between Amir and Sarah -->
+                <line x1="475" y1="380" x2="595" y2="380" class="relation-line" />
+
+                <!-- =========== Generation III — Couple =========== -->
+                <!-- Husband (UNKNOWN) — square with dashed amber outline -->
+                <rect x="450" y="355" width="50" height="50" rx="4"
+                      class="symbol-unknown" />
+                <text x="475" y="425" text-anchor="middle" class="name-label">Amir</text>
+                <text x="475" y="440" text-anchor="middle" class="role-label">Husband · UNTESTED</text>
+                <text x="475" y="455" text-anchor="middle" class="allele-label">Refuses testing · 50% risk</text>
+
+                <!-- Wife (unaffected) — circle green -->
+                <circle cx="620" cy="380" r="25" class="symbol-unaffected" />
+                <text x="620" y="425" text-anchor="middle" class="name-label">Sarah</text>
+                <text x="620" y="440" text-anchor="middle" class="role-label">Wife · UNAFFECTED</text>
+                <text x="620" y="455" text-anchor="middle" class="allele-label">No family history</text>
+
+                <!-- =========== Legend =========== -->
+                <rect x="20" y="470" width="240" height="40" rx="6" class="legend-box" />
+                <rect x="35" y="482" width="16" height="16" rx="2" class="symbol-affected" />
+                <text x="58" y="495" class="allele-label">Affected (Hh)</text>
+                <rect x="150" y="482" width="16" height="16" rx="2" class="symbol-unaffected" />
+                <text x="173" y="495" class="allele-label">Unaffected (hh)</text>
+
+                <rect x="280" y="470" width="180" height="40" rx="6" class="legend-box" />
+                <rect x="295" y="482" width="16" height="16" rx="2" class="symbol-unknown" />
+                <text x="318" y="495" class="allele-label">Untested (Hh or hh)</text>
+
+            </svg>
+        </div>
+
+        <!-- Genotype input grid -->
+        <div class="genotype-grid">
+            <div class="genotype-cell" data-field="gf">
+                <label>Robert <span class="role">/ Paternal GF</span></label>
+                <input type="text" data-field="gf" placeholder="HH / Hh / hh" maxlength="6" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+            <div class="genotype-cell" data-field="gm">
+                <label>Eleanor <span class="role">/ Paternal GM</span></label>
+                <input type="text" data-field="gm" placeholder="HH / Hh / hh" maxlength="6" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+            <div class="genotype-cell" data-field="dad">
+                <label>Karim <span class="role">/ Husband's Father</span></label>
+                <input type="text" data-field="dad" placeholder="HH / Hh / hh" maxlength="6" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+            <div class="genotype-cell" data-field="mom">
+                <label>Layla <span class="role">/ Husband's Mother</span></label>
+                <input type="text" data-field="mom" placeholder="HH / Hh / hh" maxlength="6" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+            <div class="genotype-cell" data-field="husband">
+                <label>Amir <span class="role">/ Husband (untested)</span></label>
+                <input type="text" data-field="husband" placeholder="e.g. Hh or hh" maxlength="20" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+            <div class="genotype-cell" data-field="wife">
+                <label>Sarah <span class="role">/ Wife</span></label>
+                <input type="text" data-field="wife" placeholder="HH / Hh / hh" maxlength="6" autocomplete="off">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="alert" id="pedigreeAlert"></div>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" id="btnValidatePedigree">Validate Pedigree</button>
+            <button class="btn btn-secondary" id="btnHintPedigree">Reveal Hint</button>
+            <button class="btn btn-primary" id="btnGoStage2" disabled>Proceed to Ethical Tribunal →</button>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 2 — BIOETHICAL DECISION ENGINE
+         ================================================================ -->
+    <section class="stage" id="stage-2">
+        <div class="stage-header">
+            <div class="stage-badge">2</div>
+            <div class="stage-title">The Mister Mohamed Shaban Ethical Tribunal</div>
+        </div>
+        <div class="stage-subtitle">You have proven the genetic risk. Now face the moral dilemma. Choose a clinical path — there is no ethically clean option.</div>
+
+        <div class="tribunal-banner">
+            <div class="gavel">⚖</div>
+            <div class="text">
+                <strong>The Tribunal is now in session</strong>
+                Mister Mohamed Shaban's Genetic &amp; Bioethics Guidelines require you to weigh autonomy, beneficence, transparency, and the welfare of the unborn. Select ONE path.
+            </div>
+        </div>
+
+        <div class="narrative">
+            <p><strong>The Dilemma:</strong> Sarah wants PGD (Preimplantation Genetic Diagnosis) — IVF followed by testing embryos and implanting only a healthy one. But testing the embryos will implicitly reveal Amir's genotype: if ANY embryo carries the H allele, Amir must be Hh — meaning he will develop Huntington's.</p>
+            <p>Amir still refuses to know his own status. He asks: <em>"Can you test the embryos without telling me whether I carry the gene? Just tell me if you found a healthy one."</em></p>
+        </div>
+
+        <div class="options-grid">
+            <!-- Option A -->
+            <div class="option-card" data-option="A">
+                <div class="selected-marker">✓</div>
+                <div class="option-letter">A</div>
+                <div class="option-title">Perform Secret PGD</div>
+                <div class="option-action">Test the embryos silently. Discard affected ones. Only tell the couple whether a healthy embryo was found — never reveal Amir's genotype.</div>
+                <div class="option-tradeoff">
+                    <div class="tradeoff-cell pro">
+                        <div class="label">Upholds</div>
+                        <div class="text">Sarah's right to a healthy child · Future child's welfare · Beneficence</div>
+                    </div>
+                    <div class="tradeoff-cell con">
+                        <div class="label">Violates</div>
+                        <div class="text">Amir's right NOT to know · Transparency · Informed consent · Autonomy</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option B -->
+            <div class="option-card crimson" data-option="B">
+                <div class="selected-marker">✓</div>
+                <div class="option-letter">B</div>
+                <div class="option-title">Refuse Without Husband's Test</div>
+                <div class="option-action">Decline PGD unless Amir agrees to be tested first. If he refuses, the clinic withdraws — leaving the couple to risk natural conception.</div>
+                <div class="option-tradeoff">
+                    <div class="tradeoff-cell pro">
+                        <div class="label">Upholds</div>
+                        <div class="text">Medical transparency · Professional duty · Amir's autonomy · No deception</div>
+                    </div>
+                    <div class="tradeoff-cell con">
+                        <div class="label">Violates</div>
+                        <div class="text">Future child's welfare · Non-maleficence · Withholds beneficial technology</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info" id="optionAlert">Please select an option above to continue.</div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" id="btnBackToStage1">← Back to Pedigree</button>
+            <button class="btn btn-primary" id="btnGoStage3" disabled>Defend Your Decision →</button>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 3 — AI ETHICAL FEEDBACK ENGINE
+         ================================================================ -->
+    <section class="stage" id="stage-3">
+        <div class="stage-header">
+            <div class="stage-badge">3</div>
+            <div class="stage-title">The Free AI Ethical Feedback Engine</div>
+        </div>
+        <div class="stage-subtitle">Defend your choice in writing. Mister Mohamed Shaban's local AI Ethicist will analyze your justification and award a certified Bioethical Score.</div>
+
+        <div class="tribunal-banner">
+            <div class="gavel">✍</div>
+            <div class="text">
+                <strong>You chose: <span id="chosenOptionLabel">—</span></strong>
+                Write a substantive paragraph (≥60 words recommended) justifying your decision. Use precise bioethical vocabulary — autonomy, beneficence, non-maleficence, transparency, justice, duty, future child — to maximize your score.
+            </div>
+        </div>
+
+        <div class="justification-zone">
+            <label for="justificationText">Your Ethical Justification</label>
+            <textarea id="justificationText" placeholder="I chose this option because... Consider the rights of the husband, the welfare of the future child, and the duties of the clinician..."></textarea>
+            <div class="justification-meta">
+                <span id="wordCount">0 words</span>
+                <span id="selectedOptionEcho">Option: —</span>
+            </div>
+        </div>
+
+        <div class="principle-chips" id="principleChips">
+            <span class="chip">Autonomy</span>
+            <span class="chip">Beneficence</span>
+            <span class="chip">Non-Maleficence</span>
+            <span class="chip">Justice</span>
+            <span class="chip">Transparency</span>
+            <span class="chip">Professional Duty</span>
+            <span class="chip">Future Child</span>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" id="btnBackToStage2">← Back to Decision</button>
+            <button class="btn btn-primary" id="btnSubmitJustification">Submit to AI Ethicist</button>
+            <button class="btn btn-warning" id="btnReset" style="display:none;">Restart Lab</button>
+        </div>
+
+        <!-- AI Loading state -->
+        <div class="ai-loading" id="aiLoading" style="display:none;">
+            <span>Mister Mohamed Shaban's AI Tribunal is analyzing your justification</span>
+            <span class="dots"></span>
+        </div>
+
+        <!-- AI Response -->
+        <div class="ai-response" id="aiResponse">
+            <div class="ai-response-header">
+                <div class="ai-avatar">MS</div>
+                <div>
+                    <div class="ai-name">Mister Mohamed Shaban's AI Ethical Tribunal</div>
+                    <div class="ai-meta">Local NLP Engine · Genetic &amp; Bioethics Guidelines v1.0</div>
+                </div>
+            </div>
+
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="num"><span id="scoreNum">0</span><span class="max">/100</span></div>
+                </div>
+                <div class="score-info">
+                    <div class="score-tier" id="scoreTier">—</div>
+                    <div class="score-words" id="scoreWords">Bioethical Score Certified by Mister Mohamed Shaban</div>
+                </div>
+            </div>
+
+            <div class="ai-feedback-body" id="aiFeedbackBody"></div>
+        </div>
+    </section>
+</main>
+
+<!-- =====================================================================
+     FOOTER
+     ===================================================================== -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">MISTER MOHAMED SHABAN'S BIOETHICS &amp; GENETIC DETECTIVE LAB</div>
+        <div class="footer-credit">
+            &copy; 2026 All Rights Reserved | Architected and Powered Everywhere by <strong>Mister Mohamed Shaban</strong>
+        </div>
+        <div class="footer-tagline">
+            Mr. Mohamed Shaban El-Sayed El-Sheshtawy · Designer · Developer · Sole Author
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
